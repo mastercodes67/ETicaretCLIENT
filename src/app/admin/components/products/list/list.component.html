@@ -31,10 +31,10 @@
   </ng-container>
 
    <!-- Photos Column -->
-  <ng-container matColumnDef="edit">
-    <th mat-header-cell *matHeaderCellDef> photos </th>
+  <ng-container matColumnDef="photos">
+    <th mat-header-cell *matHeaderCellDef> Photos </th>
     <td mat-cell *matCellDef="let element">
-      <img style="cursor: pointer"  src="assets/photos-gallery.png" />
+      <img style="cursor: pointer; width:20px; height:20px;" (click)="addProductImages(element.id)" src="assets/photos-gallery.png" />
     </td>
   </ng-container>
 
@@ -42,7 +42,7 @@
   <ng-container matColumnDef="edit">
     <th mat-header-cell *matHeaderCellDef> Edit </th>
     <td mat-cell *matCellDef="let element">
-      <img style="cursor: pointer" (click)="addProductImages(element.id)" src="assets/written-paper.png" />
+      <img style="cursor: pointer; width:20px; height:20px;" (click)="addProductImages(element.id)" src="assets/written-paper.png" />
     </td>
   </ng-container>
 

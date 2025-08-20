@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { FileSystemDirectoryEntry, FileSystemFileEntry, NgxFileDropEntry } from 'ngx-file-drop';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -27,6 +27,7 @@ export class FileUploadComponent {
   public files: NgxFileDropEntry[];
 
   @Input() options: Partial<FileUploadOptions>;
+  @Output() uploaded = new EventEmitter<void>();
 
   public selectedFiles(files: NgxFileDropEntry[]) {
     this.files = files;
@@ -64,7 +65,7 @@ export class FileUploadComponent {
               position: ToastrPosition.TopRight
             })
           }
-
+          this.uploaded.emit();
 
         }, (errorResponse: HttpErrorResponse) => {
 

@@ -33,8 +33,8 @@ export class DeleteDirective {
     const img = this.renderer.createElement('img');
     this.renderer.setAttribute(img, 'src', 'assets/delete (1).png');
     this.renderer.setStyle(img, 'cursor', 'pointer');
-    this.renderer.setStyle(img, 'width', '24px');
-    this.renderer.setStyle(img, 'height', '24px');
+    this.renderer.setStyle(img, 'width', '18px');
+    this.renderer.setStyle(img, 'height', '18px');
     this.renderer.appendChild(this.element.nativeElement, img);
   }
 

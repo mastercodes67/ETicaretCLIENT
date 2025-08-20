@@ -1,10 +1,23 @@
-<h2 mat-dialog-title>Install Angular</h2>
+<h2 mat-dialog-title>Ürün Resimleri</h2>
 <mat-dialog-content class="mat-typography">
-  <app-file-upload [options]="options">
-
-  </app-file-upload>
+  <div style="display:flex; gap:16px; align-items:flex-start;">
+    <div style="flex:1;">
+      <h3>Yükle</h3>
+      <app-file-upload [options]="options" (uploaded)="reloadImages()"></app-file-upload>
+    </div>
+    <div style="flex:1;">
+      <h3>Mevcut Resimler</h3>
+      <div *ngIf="images?.length === 0">Henüz resim yok.</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap:12px;">
+        <div *ngFor="let img of images" style="position:relative; border:1px solid #eee; padding:8px; border-radius:6px; text-align:center;">
+          <img [src]="img.path" alt="product image" style="max-width:100%; max-height:120px; object-fit:contain;" />
+          <button mat-button color="warn" style="position:absolute; top:4px; right:4px;" (click)="deleteImage(img.id)">Sil</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button matButton mat-dialog-close>Cancel</button>
+  <button mat-button mat-dialog-close>Kapat</button>
 </mat-dialog-actions>
 

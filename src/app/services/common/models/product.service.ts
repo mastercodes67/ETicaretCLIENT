@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { Create_Product } from 'src/app/contracts/create_product';
 import { List_Product, PaginatedList_Product } from 'src/app/contracts/list_product';
+import { List_Product_Image } from 'src/app/contracts/list_product_image';
 import { HttpClientService } from 'src/app/servces/common/http-client.service';
 
 @Injectable({
@@ -62,6 +63,22 @@ export class ProductService {
     const deleteObservable : Observable<any> = this.httpClientService.delete<any>({
       controllers : "products"
     },id);
+    await firstValueFrom(deleteObservable);
+  }
+  async readImages(id: string) : Promise<List_Product_Image[]>{
+    const getObservable : Observable<List_Product_Image[]> = this.httpClientService.get<List_Product_Image[]>({
+        action : "getproductimages",
+        controllers : "products"
+         
+      },id)
+      return await firstValueFrom(getObservable)
+  }
+
+  async deleteImage(productId: string, imageId: string): Promise<void> {
+    const deleteObservable: Observable<any> = this.httpClientService.delete<any>({
+      controllers: 'products',
+      action: 'deleteProductImage'
+    }, `${productId}/${imageId}`);
     await firstValueFrom(deleteObservable);
   }
 }
