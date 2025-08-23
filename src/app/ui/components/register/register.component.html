@@ -1,0 +1,121 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <h2 class="register-title">Hesap Oluştur</h2>
+      <p class="register-subtitle">E-ticaret platformumuza hoş geldiniz</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      
+      <!-- Ad ve Soyad Satırı -->
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Ad</mat-label>
+            <input matInput formControlName="firstName" placeholder="Adınızı giriniz">
+            <mat-error *ngIf="isFieldInvalid('firstName')">
+              {{ getErrorMessage('firstName') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Soyad</mat-label>
+            <input matInput formControlName="lastName" placeholder="Soyadınızı giriniz">
+            <mat-error *ngIf="isFieldInvalid('lastName')">
+              {{ getErrorMessage('lastName') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- E-posta -->
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>E-posta</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="ornek@email.com">
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="isFieldInvalid('email')">
+          {{ getErrorMessage('email') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Telefon Numarası -->
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Telefon Numarası</mat-label>
+        <input matInput formControlName="phoneNumber" placeholder="5XX XXX XX XX">
+        <mat-icon matSuffix>phone</mat-icon>
+        <mat-error *ngIf="isFieldInvalid('phoneNumber')">
+          {{ getErrorMessage('phoneNumber') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Şifre -->
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Şifre</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Şifrenizi giriniz">
+        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+          <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="isFieldInvalid('password')">
+          {{ getErrorMessage('password') }}
+        </mat-error>
+        <mat-hint>En az 6 karakter, büyük/küçük harf, rakam ve özel karakter</mat-hint>
+      </mat-form-field>
+
+      <!-- Şifre Tekrarı -->
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Şifre Tekrarı</mat-label>
+        <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword" placeholder="Şifrenizi tekrar giriniz">
+        <button mat-icon-button matSuffix (click)="hideConfirmPassword = !hideConfirmPassword" type="button">
+          <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="isFieldInvalid('confirmPassword')">
+          {{ getErrorMessage('confirmPassword') }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Şartlar ve Koşullar -->
+      <div class="terms-section">
+        <mat-checkbox formControlName="termsAccepted" class="terms-checkbox">
+          <span class="terms-text">
+            <a href="#" class="terms-link">Kullanım Şartları</a> ve 
+            <a href="#" class="terms-link">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum
+          </span>
+        </mat-checkbox>
+        <mat-error *ngIf="registerForm.get('termsAccepted')?.invalid && registerForm.get('termsAccepted')?.touched" class="terms-error">
+          Şartları kabul etmelisiniz
+        </mat-error>
+      </div>
+
+      <!-- Butonlar -->
+      <div class="button-section">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          class="submit-btn"
+          [disabled]="isLoading || registerForm.invalid">
+          <mat-spinner *ngIf="isLoading" diameter="20" class="spinner-margin"></mat-spinner>
+          <span *ngIf="!isLoading">Hesap Oluştur</span>
+        </button>
+        
+        <button 
+          mat-stroked-button 
+          type="button" 
+          class="cancel-btn"
+          (click)="onCancel()"
+          [disabled]="isLoading">
+          İptal
+        </button>
+      </div>
+
+      <!-- Giriş Linki -->
+      <div class="login-link-section">
+        <p class="login-text">
+          Zaten hesabınız var mı? 
+          <a routerLink="/login" class="login-link">Giriş yapın</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

@@ -20,6 +20,7 @@ const routes: Routes = [
   {path : "",component : HomeComponent},
   { path: "basket", loadChildren: () => import("./ui/components/baskets/baskets.module").then(m => m.BasketsModule) },
   {path: "products",loadChildren : () => import("./ui/components/products/products.module").then(module => module.ProductsModule)},
+  {path : "register", loadChildren : () => import("./ui/components/register/register.module").then(module => module.RegisterModule)}
 
 ];
 
