@@ -8,7 +8,7 @@ import { FileUploadDialogComponent, FileUploadDialogState } from '../../../dialo
 import { AlertifyService, MessageType, Position } from '../../admin/alertify.service';
 import { CustomToastrService, ToastrMessageType, ToastrPosition } from '../../ui/custom-toastr.service';
 import { DialogService } from '../dialog.service';
-import { HttpClientService } from 'src/app/servces/common/http-client.service';
+import { HttpClientService } from 'src/app/services/common/http-client.service';
 
 @Component({
   selector: 'app-file-upload',

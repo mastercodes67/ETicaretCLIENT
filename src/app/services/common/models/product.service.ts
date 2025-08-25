@@ -4,7 +4,7 @@ import { firstValueFrom, Observable } from 'rxjs';
 import { Create_Product } from 'src/app/contracts/create_product';
 import { List_Product, PaginatedList_Product } from 'src/app/contracts/list_product';
 import { List_Product_Image } from 'src/app/contracts/list_product_image';
-import { HttpClientService } from 'src/app/servces/common/http-client.service';
+import { HttpClientService } from 'src/app/services/common/http-client.service';
 
 @Injectable({
   providedIn: 'root'

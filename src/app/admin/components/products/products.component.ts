@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { HttpClientService } from "src/app/servces/common/http-client.service"; // servces -> services olmalı!
+import { HttpClientService } from "src/app/services/common/http-client.service";
 import { ToastrService } from 'ngx-toastr';
 import { CreateComponent } from "./create/create.component";
 import { Create_Product } from "src/app/contracts/create_product";

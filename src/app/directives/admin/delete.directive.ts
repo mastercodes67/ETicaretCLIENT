@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteDialogComponent } from 'src/app/dialogs/delete-dialog/delete-dialog.component';
-import { HttpClientService } from 'src/app/servces/common/http-client.service';
+import { HttpClientService } from 'src/app/services/common/http-client.service';
 import { AlertifyService, MessageType, Position } from 'src/app/services/admin/alertify.service';
 
 declare var $: any;

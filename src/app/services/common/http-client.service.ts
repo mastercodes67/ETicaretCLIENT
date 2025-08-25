@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { catchError, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -18,6 +19,11 @@ export class HttpClientService {
       url += `/${action}`;
     }
     return url;
+  }
+
+  private handleError(error: any): Observable<never> {
+    console.error('HTTP Error:', error);
+    return throwError(() => error);
   }
 
   get<T>(requestParameters: Partial<RequestParameters>, id?: string): Observable<T> {
@@ -38,7 +44,9 @@ export class HttpClientService {
     return this.httpClient.get<T>(url, { 
       headers: requestParameters.headers,
       params: params
-    });
+    }).pipe(
+      catchError(this.handleError)
+    );
   }
 
   post<T>(requestParameters: Partial<RequestParameters>, body: T): Observable<T> {
@@ -52,18 +60,24 @@ export class HttpClientService {
     const headers = requestParameters.headers || new HttpHeaders();
     const finalHeaders = headers.set('Content-Type', 'application/json');
 
-    return this.httpClient.post<T>(url, body, { headers: finalHeaders });
+    return this.httpClient.post<T>(url, body, { headers: finalHeaders }).pipe(
+      catchError(this.handleError)
+    );
   }
 
   put<T>(requestParameters: Partial<RequestParameters>, body: T): Observable<T> {
     const url = this.url(requestParameters);
     const headers = requestParameters.headers || new HttpHeaders();
-    return this.httpClient.put<T>(url, body, { headers });
+    return this.httpClient.put<T>(url, body, { headers }).pipe(
+      catchError(this.handleError)
+    );
   }
 
   delete<T>(requestParameters: Partial<RequestParameters>, id: string): Observable<T> {
     const url = `${this.url(requestParameters)}/${id}`;
-    return this.httpClient.delete<T>(url, { headers: requestParameters.headers });
+    return this.httpClient.delete<T>(url, { headers: requestParameters.headers }).pipe(
+      catchError(this.handleError)
+    );
   }
 }
 
